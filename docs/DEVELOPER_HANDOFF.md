@@ -30,7 +30,7 @@ A GitHub push does not deploy the website.
 - Preserve demo Replay candles and demo E/X markers; they are not real executions.
 - Public historical P&L comes only from operator-published daily records.
 - Strategies: ThetaShield, TrendArmor, Decaymax, SleepTight.
-- Brokers: Zerodha, Angel One, Dhan, Kotak Neo.
+- Brokers: Zerodha, Swastika, Dhan, Kotak Neo.
 - Keep the company CIN and support details in the footer.
 - Never commit `.env`, broker tokens, customer data or private databases.
 

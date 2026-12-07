@@ -173,7 +173,7 @@ Adding a name to the UI does not create a working integration. Test the backend 
 - Public widget: `frontend/src/features/promo/MarketOverview.jsx`.
 - Public feed endpoint: `backend/app/promo_main.py` (`/api/public/markets`).
 - Local/private market explorer: `frontend/src/components/PrivateMarketExplorer.jsx`,
-  `backend/app/local_broker_market.py`, `backend/app/angel_live_ws.py`.
+  `backend/app/local_broker_market.py`.
 
 Never fabricate a live quote. If the feed is not configured or stale, the correct state is
 `unavailable`.

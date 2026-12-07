@@ -11,17 +11,6 @@ export function apiUrl(path) {
   return `${API_BASE}${path}`;
 }
 
-/** Absolute WebSocket URL for a backend path. */
-export function wsUrl(path) {
-  if (!API_BASE) {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    return `${protocol}//${window.location.host}${path}`;
-  }
-  const url = new URL(API_BASE);
-  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${url.origin}${path}`;
-}
-
 /**
  * Small JSON fetch wrapper used by the promotional website.
  * Always sends cookies so the FastAPI session can be reused.

@@ -8,7 +8,7 @@ export default function TradingViewTape({ quotes }) {
 
   return (
     <div className="promo-tv-panel">
-      <div className="promo-tv-caption">ORBIQUANT · INDEX MARKET WATCH · ANGEL ONE</div>
+      <div className="promo-tv-caption">ORBIQUANT · INDEX MARKET WATCH</div>
       <div className="promo-index-strip">
         {quotes.map((quote) => {
           const available = typeof quote.price === 'number' && Number.isFinite(quote.price);
@@ -27,11 +27,9 @@ export default function TradingViewTape({ quotes }) {
                   ? 'Feed unavailable'
                   : stale
                     ? 'STALE · LAST TICK'
-                    : quote.status === 'private_live'
-                      ? 'ANGEL ONE · LIVE'
-                      : quote.status === 'delayed'
-                        ? 'DELAYED'
-                        : 'LATEST QUOTE'}
+                    : quote.status === 'delayed'
+                      ? 'DELAYED'
+                      : 'LATEST QUOTE'}
               </small>
             </div>
           );

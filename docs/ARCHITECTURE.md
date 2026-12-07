@@ -98,11 +98,10 @@ published P&L hook.
 All HTTP calls must go through one of:
 
 ```js
-import { api, apiUrl, wsUrl } from '../lib/api';
+import { api, apiUrl } from '../lib/api';
 
 await api('/api/auth/me');                     // JSON + cookies + error handling
 await fetch(apiUrl('/api/public/markets'));    // absolute URL, custom fetch options
-new WebSocket(wsUrl('/api/local/angel/stream'));
 ```
 
 `API_BASE` is `VITE_API_BASE_URL` with trailing slashes removed. When the variable is
@@ -135,7 +134,6 @@ JSON 404 instead of the SPA.
 | `payments.py` | `/api/payments` | Razorpay order, verification, history and webhook |
 | `broker_connections.py` | `/api/brokers` | Encrypted broker preference storage |
 | `local_broker_market.py` | `/api/local` | Read-only local broker market snapshots |
-| `angel_live_ws.py` | `/api/local/angel` | Local Angel One WebSocket bridge |
 | `promo_main.py` | `/api` | Health, public config, public market feed, API 404 fallback |
 
 ### Request lifecycle
@@ -209,7 +207,7 @@ These are not style preferences. Changing them changes the product:
 - Public historical P&L comes only from operator-published records.
 - The company CIN and contact details stay visible in the footer.
 - The four strategy names remain ThetaShield, TrendArmor, Decaymax and SleepTight.
-- The four broker names remain Zerodha, Angel One, Dhan and Kotak Neo.
+- The four broker names remain Zerodha, Swastika, Dhan and Kotak Neo.
 
 ## 7. Live visual parity
 

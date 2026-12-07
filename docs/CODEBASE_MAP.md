@@ -74,8 +74,6 @@ Generated: 2026-11-23T09:50:33.530Z
 | Path | Responsibility |
 |---|---|
 | `backend/app/__init__.py` | Package marker |
-| `backend/app/angel_live_ws.py` | Local Angel One WebSocket bridge |
-| `backend/app/angel_session.py` | Angel One local session/token handling |
 | `backend/app/broker_connections.py` | Encrypted broker connection storage |
 | `backend/app/export_opted_in.py` | Opt-in account export utility |
 | `backend/app/leads.py` | Accounts, sessions, preferences, reset-link flow |

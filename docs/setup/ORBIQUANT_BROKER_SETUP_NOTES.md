@@ -2,7 +2,7 @@
 
 This is a staging-only setup. No broker is connected and this does not activate a live trading service.
 
-Four supported brokers: Zerodha, Angel One, Dhan, Kotak Neo.
+Four supported brokers: Zerodha, Swastika, Dhan, Kotak Neo.
 
 The module `backend/app/orbiquant_broker_registry.py` lists the supported brokers,
 read-only intent, token/login patterns, and conservative data availability gates.

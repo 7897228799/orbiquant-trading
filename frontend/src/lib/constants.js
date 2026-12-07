@@ -1,5 +1,5 @@
 /** Supported broker names, shared by registration, account and marketing pages. */
-export const BROKERS = ['Zerodha', 'Angel One', 'Dhan', 'Kotak Neo'];
+export const BROKERS = ['Zerodha', 'Swastika', 'Dhan', 'Kotak Neo'];
 
 /** Headline indices shown on the public market watch widget. */
 export const MARKET_INDICES = [

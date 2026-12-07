@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MARKET_INDICES } from '../../lib/constants';
-import { apiUrl, wsUrl } from '../../lib/api';
+import { apiUrl } from '../../lib/api';
 import TradingViewTape from './TradingViewTape';
 
 /**
@@ -9,77 +9,6 @@ import TradingViewTape from './TradingViewTape';
  */
 export default function MarketOverview({ onInstall }) {
   const [data, setData] = useState({ quotes: [], feed_status: 'loading', source: null });
-  const [localTicks, setLocalTicks] = useState({});
-  const [localFeedStatus, setLocalFeedStatus] = useState('Private stream not connected');
-  const [tickClock, setTickClock] = useState(Date.now());
-  const onLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-
-  useEffect(() => {
-    const id = setInterval(() => setTickClock(Date.now()), 5000);
-    return () => clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    if (!onLocalhost) return;
-
-    let mounted = true;
-    let socket;
-    let retryTimer;
-    let reconnect = 0;
-    let requireLogin = false;
-
-    const connect = () => {
-      if (!mounted || requireLogin) return;
-      setLocalFeedStatus('Connecting to Angel One…');
-      socket = new WebSocket(wsUrl('/api/local/angel/stream'));
-
-      socket.onmessage = (event) => {
-        let tick;
-        try {
-          tick = JSON.parse(event.data);
-        } catch {
-          return;
-        }
-        if (!mounted) return;
-        if (tick.status === 'connected') {
-          setLocalFeedStatus('Angel One connected · waiting for ticks');
-          reconnect = 0;
-        }
-        if (
-          tick.symbol &&
-          typeof tick.price === 'number' &&
-          Number.isFinite(tick.price) &&
-          tick.price > 0
-        ) {
-          setLocalTicks((previous) => ({
-            ...previous,
-            [tick.symbol]: { ...tick, local_received_ms: Date.now() },
-          }));
-          setLocalFeedStatus('Angel One private live ticks');
-        }
-        if (tick.error) {
-          setLocalFeedStatus(tick.error);
-          if (tick.status === 'reauth_required') requireLogin = true;
-        }
-      };
-      socket.onerror = () => {
-        if (mounted) setLocalFeedStatus('Broker stream connection failed');
-      };
-      socket.onclose = () => {
-        if (!mounted || requireLogin) return;
-        setLocalFeedStatus('Stream disconnected · retrying');
-        reconnect = Math.min(reconnect + 1, 5);
-        retryTimer = setTimeout(connect, Math.min(30000, 3000 * Math.pow(2, reconnect - 1)));
-      };
-    };
-
-    connect();
-    return () => {
-      mounted = false;
-      clearTimeout(retryTimer);
-      if (socket) socket.close();
-    };
-  }, [onLocalhost]);
 
   useEffect(() => {
     let active = true;
@@ -106,22 +35,7 @@ export default function MarketOverview({ onInstall }) {
 
   const quotes = MARKET_INDICES.map((market) => {
     const publicQuote = (data.quotes || []).find((quote) => quote.symbol === market.symbol) || {};
-    const tick = onLocalhost ? localTicks[market.symbol] : null;
-    const fresh =
-      tick && tick.local_received_ms && tickClock - tick.local_received_ms < 90000;
-
-    return {
-      ...market,
-      ...publicQuote,
-      ...(tick
-        ? {
-            price: tick.price,
-            status: fresh ? 'private_live' : 'stale_private',
-            asof: tick.received_at,
-            change_percent: null,
-          }
-        : {}),
-    };
+    return { ...market, ...publicQuote };
   });
 
   const anyQuotes = quotes.some((quote) => quote.price != null);
@@ -141,13 +55,7 @@ export default function MarketOverview({ onInstall }) {
         </div>
         <div className={'promo-market-state ' + (anyQuotes ? 'has-feed' : '')}>
           <span className="promo-state-dot" />
-          {onLocalhost
-            ? Object.keys(localTicks).length
-              ? 'ANGEL ONE · LIVE FEED'
-              : 'ANGEL ONE · ' + localFeedStatus
-            : anyQuotes
-              ? 'FEED AVAILABLE'
-              : 'AWAITING AUTHORISED FEED'}
+          {anyQuotes ? 'FEED AVAILABLE' : 'AWAITING AUTHORISED FEED'}
         </div>
       </div>
       <TradingViewTape quotes={quotes} />
@@ -178,13 +86,7 @@ export default function MarketOverview({ onInstall }) {
               {ready ? (
                 <div className={'promo-ticker-change ' + (pct >= 0 ? 'up' : 'down')}>
                   {pct != null ? `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%` : '—'} ·{' '}
-                  {quote.status === 'private_live'
-                    ? 'ANGEL ONE · LIVE'
-                    : quote.status === 'stale_private'
-                      ? 'STALE · LAST RECEIVED TICK'
-                      : quote.status === 'delayed'
-                        ? 'DELAYED'
-                        : 'LATEST QUOTE'}
+                  {quote.status === 'delayed' ? 'DELAYED' : 'LATEST QUOTE'}
                 </div>
               ) : (
                 <div className="promo-ticker-unavailable">Live feed not connected</div>
@@ -207,11 +109,9 @@ export default function MarketOverview({ onInstall }) {
         })}
       </div>
       <div className="promo-feed-footnote">
-        {onLocalhost
-          ? 'Authorised personal-use feed. Angel One quotes are not licensed for public redistribution; exchange hours and broker permissions apply.'
-          : anyQuotes
-            ? `Source: ${data.source || 'Authorised feed'} · Quote availability and delays depend on licensed provider.`
-            : 'No prices are fabricated. Public market-display licence and feed connection are required before genuine live values can appear.'}
+        {anyQuotes
+          ? `Source: ${data.source || 'Authorised feed'} · Quote availability and delays depend on licensed provider.`
+          : 'No prices are fabricated. Public market-display licence and feed connection are required before genuine live values can appear.'}
       </div>
     </section>
   );

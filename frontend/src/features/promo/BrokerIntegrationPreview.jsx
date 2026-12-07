@@ -3,7 +3,7 @@ import { withBroker } from '../../components/BrokerPreference';
 
 const BROKER_CARDS = [
   ['Zerodha', 'zerodha'],
-  ['Angel One', 'angel'],
+  ['Swastika', 'swastika'],
   ['Dhan', 'dhan'],
   ['Kotak Neo', 'kotak'],
 ];

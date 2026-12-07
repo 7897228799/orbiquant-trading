@@ -9,7 +9,7 @@
 - Live trading endpoint is absent from promo backend: pass.
 
 ## Not verified
-- Real broker quote retrieval from Angel One/Zerodha/Dhan/Motilal: no official user tokens, current symbol mapping, or market entitlements supplied. End-to-end real feed NOT verified.
+- Real broker quote retrieval from Zerodha/Dhan/Motilal: no official user tokens, current symbol mapping, or market entitlements supplied. End-to-end real feed NOT verified.
 - Full Vite production bundle: unavailable due to no installed frontend dependencies in this execution environment. Source JSX syntax checked, not browser compiled.
 - End-to-end Neon/Render deployment: not executed.
 - Broker-imported CSV is **user-provided data**, not an independent broker-verified or audited performance report.

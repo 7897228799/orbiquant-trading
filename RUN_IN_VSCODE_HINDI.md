@@ -1,6 +1,6 @@
 # ORBIQUANT — ORIGINAL WEBSITE (VS CODE FIX)
 
-Is full project me original 4-broker source + Angel One setup aur auto-token-refresh logic preserve kiya gaya hai. Original Bull, React design, market adapters aur contact URLs ko replace nahi kiya gaya.
+Is full project me original 4-broker source (Zerodha, Swastika, Dhan, Kotak Neo) preserve kiya gaya hai. Original Bull, React design, market adapters aur contact URLs ko replace nahi kiya gaya.
 
 ## Sabse aasan: Ctrl + Shift + B
 
@@ -30,9 +30,9 @@ py -3 START_ORBIQUANT.py
 
 Pehle purana Orbiquant process band karo. Kisi unrelated process ko bina check kiye force stop nahi karna.
 
-### Angel One feed
+### Local broker feed
 
-Local broker streaming ke liye authorised SmartAPI API key, valid login/market-data permissions aur correct instrument tokens required hain. Yeh ZIP khud API Key nahi bana sakti, aur live-feed end-to-end broker test nahi hua. PIN/TOTP secrets kabhi chat ya GitHub me share mat karna. Public market-data redistribution licence alag chahiye.
+Local broker streaming ke liye authorised broker API key, valid login/market-data permissions aur correct instrument configuration required hai. Yeh ZIP khud API Key nahi bana sakti, aur live-feed end-to-end broker test nahi hua. Credentials kabhi chat ya GitHub me share mat karna. Public market-data redistribution licence alag chahiye.
 
 ### Contact links
 

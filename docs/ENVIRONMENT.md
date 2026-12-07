@@ -105,14 +105,8 @@ These must stay disabled on public servers:
 | Variable | Default | Purpose |
 |---|---|---|
 | `LOCAL_PRIVATE_QUOTES_ENABLED` | `false` | Enables local broker feeds |
-| `LOCAL_ANGEL_API_KEY` | empty | Angel One API key |
-| `LOCAL_ANGEL_ACCESS_TOKEN` | empty | Angel One access token |
-| `LOCAL_ANGEL_REFRESH_TOKEN` | empty | Angel One refresh token |
-| `LOCAL_ANGEL_FEED_TOKEN` | empty | Angel One feed token |
-| `LOCAL_ANGEL_CLIENT_CODE` | empty | Angel One client code |
-| `LOCAL_ANGEL_NIFTY_TOKEN` | empty | NIFTY index token |
-| `LOCAL_ANGEL_BANKNIFTY_TOKEN` | empty | BANKNIFTY index token |
-| `LOCAL_ANGEL_SENSEX_TOKEN` | empty | SENSEX index token |
+| `LOCAL_ZERODHA_API_KEY` | empty | Zerodha API key |
+| `LOCAL_ZERODHA_ACCESS_TOKEN` | empty | Zerodha access token |
 
 Additional local broker variables are documented in `backend/.env.example`.
 

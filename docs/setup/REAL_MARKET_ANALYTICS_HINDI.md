@@ -25,7 +25,7 @@ LOCAL PRIVATE BROKER MARKET FEED (Owner only)
 3. Supply ONLY approved broker API keys/current tokens in backend/.env; do not send in chat.
 4. Restart the backend. Choose broker in /markets and observe data (LTP snapshots).
 5. All four providers have a read-only connector, but ZERO real broker sessions were tested here.
-6. 'Angel One' needs current NIFTY/BANKNIFTY/SENSEX instrument tokens from the official master.
+6. 'Zerodha' needs a valid access token and current instrument configuration from the official source.
 7. 'Motilal Oswal' needs active API session, secret, current official index codes + required app/client headers.
 8. DhanHQ market-data entitlements may require paid access. Zerodha Kite Connect access may require paid plan.
 9. Broker token expiry or API denial -> status unavailable/reconnect required, never fake numbers.

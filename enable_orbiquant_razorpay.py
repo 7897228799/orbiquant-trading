@@ -12,7 +12,7 @@ def backup(p):
 # Backend router registration
 p=files[0]; s=p.read_text(encoding='utf-8')
 if 'from .payments import router as payments_router' not in s:
-    marker='app.include_router(angel_stream_router)'
+    marker='app.include_router(local_market_router)'
     if marker not in s: raise SystemExit('Expected router marker not found in promo_main.py. No backend changes made.')
     backup(p); s=s.replace(marker, marker+'\nfrom .payments import router as payments_router\napp.include_router(payments_router)',1); p.write_text(s,encoding='utf-8')
 
@@ -30,7 +30,7 @@ from sqlalchemy.orm import Mapped, mapped_column, Session
 from .leads import Base, DB, engine, User, current_user, get_db
 router=APIRouter(prefix="/api/payments",tags=["payments"])
 PLANS={"Basic":100000,"Pro":150000}  # INR paise, monthly, per broker
-BROKERS={"Zerodha","Angel One","Dhan","Kotak Neo"}
+BROKERS={"Zerodha","Swastika","Dhan","Kotak Neo"}
 class PaymentRecord(Base):
     __tablename__="promo_payment_records"
     id:Mapped[int]=mapped_column(Integer,primary_key=True)
@@ -142,7 +142,7 @@ if 'async function startRazorpayCheckout' not in s:
     marker='      <div className="promo-prices">'
     if marker not in s: raise SystemExit('Pricing cards marker not found. Restore backup if needed; backend files are present.')
     picker='''      <label style={{display:'flex',gap:12,alignItems:'center',margin:'0 0 20px',flexWrap:'wrap'}}>Subscription broker:
-        <select value={selectedBroker} onChange={e=>setSelectedBroker(e.target.value)} style={{padding:10,borderRadius:8}}>{['Zerodha','Angel One','Dhan','Kotak Neo'].map(b=><option key={b}>{b}</option>)}</select>
+        <select value={selectedBroker} onChange={e=>setSelectedBroker(e.target.value)} style={{padding:10,borderRadius:8}}>{['Zerodha','Swastika','Dhan','Kotak Neo'].map(b=><option key={b}>{b}</option>)}</select>
       </label>
 '''
     s=s.replace(marker,picker+marker,1)

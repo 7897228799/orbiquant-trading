@@ -15,8 +15,8 @@
 - `frontend/orbiquant-diagnostic.txt`
 - `frontend/package-lock.json`
 - `frontend/package.json`
-- `frontend/public/broker-icons/angel.png`
-- `frontend/public/broker-icons/angel.svg`
+- `frontend/public/broker-icons/swastika.png`
+- `frontend/public/broker-icons/swastika.svg`
 - `frontend/public/broker-icons/dhan.png`
 - `frontend/public/broker-icons/dhan.svg`
 - `frontend/public/broker-icons/kotak-neo.ico`
@@ -64,8 +64,6 @@
 - `backend/.env.example`
 - `backend/DHAN_READONLY_SETUP.md`
 - `backend/app/__init__.py`
-- `backend/app/angel_live_ws.py`
-- `backend/app/angel_session.py`
 - `backend/app/broker_connections.py`
 - `backend/app/export_opted_in.py`
 - `backend/app/leads.py`
@@ -91,8 +89,6 @@
 - `tools/OrbiquantDailyPnL/admin.py.backup-20261201-212231`
 
 ## Scripts
-- `CHECK_LOCAL_MARKET.py`
-- `CONFIGURE_ANGEL_ONE_LOCAL.py`
 - `CONFIGURE_MOTILAL_LOCAL.py`
 - `ORBIQUANT_MANUAL_PNL_ADMIN.cmd`
 - `START_ORBIQUANT.py`
@@ -101,13 +97,8 @@
 - `scripts/orbiquant-code-audit.cjs`
 
 ## Documentation
-- `ANGEL_HEADER_FIX_HINDI.md`
-- `ANGEL_LOGIN_ONE_CLICK_HINDI.md`
-- `ANGEL_ONE_SETUP_HINDI.md`
-- `ANGEL_TOKEN_AUTO_REFRESH_HINDI.md`
 - `CINEMATIC_INTRO_EVERY_LOAD_FIX.md`
 - `CUSTOMER_CARE_TERMS_SETUP_HINDI.md`
-- `LOCAL_HOMEPAGE_ANGEL_HINDI.md`
 - `LOCAL_LIVE_README_HINDI.md`
 - `MOTILAL_FREE_LIVE_FEED_SETUP_HINDI.md`
 - `ORBIQUANT_BROKER_SETUP_NOTES.md`

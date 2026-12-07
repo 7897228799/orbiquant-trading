@@ -136,10 +136,10 @@ the account for 15 minutes.
 ### `PATCH /api/auth/broker-interests`
 
 ```json
-{ "brokers": ["Zerodha", "Angel One"] }
+{ "brokers": ["Zerodha", "Swastika"] }
 ```
 
-Accepted names: `Zerodha`, `Angel One`, `Dhan`, `Kotak Neo`.
+Accepted names: `Zerodha`, `Swastika`, `Dhan`, `Kotak Neo`.
 
 ## Password recovery
 
@@ -277,8 +277,7 @@ enabled by it.
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| GET | `/api/local/markets?broker=Angel%20One` | No | Read-only snapshot from a local broker feed |
-| WS | `/api/local/angel/stream` | No | Local Angel One tick stream |
+| GET | `/api/local/markets?broker=Zerodha` | No | Read-only snapshot from a local broker feed |
 
 These routes are intended for the owner's local machine. They return `unavailable` unless
 local broker tokens are configured and `LOCAL_PRIVATE_QUOTES_ENABLED=true`. Never enable

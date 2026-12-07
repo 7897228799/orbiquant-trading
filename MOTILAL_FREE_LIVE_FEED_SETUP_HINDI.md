@@ -1,6 +1,6 @@
 # Orbiquant — Motilal Oswal Free API (localhost, read-only)
 
-**Kya ready hai:** Official MOFSL `getindexdatabyexchangename` API se index codes lookup aur `getindexltpdata` API se NIFTY / BANKNIFTY / SENSEX LTP snapshot. Angel One, Zerodha aur Dhan connectors unchanged hain. No mock data; real trading/orders OFF.
+**Kya ready hai:** Official MOFSL `getindexdatabyexchangename` API se index codes lookup aur `getindexltpdata` API se NIFTY / BANKNIFTY / SENSEX LTP snapshot. Zerodha aur Dhan connectors unchanged hain. No mock data; real trading/orders OFF.
 
 **Kya abhi ready NAHI hai:** Tumhara Motilal account automatically authorised nahi hua hai. API key, API secret, official login Auth Token, `getaccesstoken` se Access Token aur required network/device headers Motilal Oswal ke portal se tumhe apne account ke liye lene honge. Main ya Orbiquant sirf Client ID se token nahi bana sakte.
 
@@ -21,9 +21,9 @@
 - Motilal Index LTP document mein data **index points** mein aata hai; equity LTP ki paisa conversion index par apply nahi hoti.
 - Index names aur index codes official authenticated index-data API se autodiscover hote hain; mismatched index returns unavailable rather than fake value.
 
-## Angel One NIFTY/BANKNIFTY blank kyun hai?
+## Zerodha NIFTY/BANKNIFTY blank kyun hai?
 
-Latest Orbiquant frontend default broker **Angel One** hai. Jab tak `backend/.env` mein `LOCAL_PRIVATE_QUOTES_ENABLED=true`, Angel API Key, fresh session token aur current official instrument tokens configured nahi hain, `Feed unavailable` sahi status hai. Motilal free API connector add karne se Angel ki missing credentials magically create nahi hongi.
+Latest Orbiquant frontend default broker **Zerodha** hai. Jab tak `backend/.env` mein `LOCAL_PRIVATE_QUOTES_ENABLED=true`, Zerodha API Key, fresh access token aur valid instrument configuration nahi hai, `Feed unavailable` sahi status hai. Motilal free API connector add karne se Zerodha ki missing credentials magically create nahi hongi.
 
 ## Official references
 

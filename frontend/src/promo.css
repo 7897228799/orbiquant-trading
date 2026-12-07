@@ -54,7 +54,7 @@
 }
 @media(max-width:430px){.promo-navbar-cta{padding:7px 11px!important;font-size:9px!important}.promo-menu-toggle{width:35px;height:35px}}
 
-/* Unified Angel One three-index strip: same six live quote readouts */
+/* Unified three-index strip: same six live quote readouts */
 .promo-index-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#080a0e;border:1px solid #282f39;border-radius:8px;overflow:hidden}
 .promo-index-strip-item{min-width:0;display:flex;flex-direction:column;gap:7px;padding:17px 19px;border-right:1px solid #30333c}
 .promo-index-strip-item:last-child{border-right:0}

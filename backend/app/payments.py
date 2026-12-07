@@ -9,7 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, Session
 from .leads import Base, engine, User, current_user, get_db
 router=APIRouter(prefix="/api/payments",tags=["payments"])
 PLANS={"Basic":100000,"Pro":150000}  # INR paise, monthly, per broker
-BROKERS={"Zerodha","Angel One","Dhan","Kotak Neo"}
+BROKERS={"Zerodha","Swastika","Dhan","Kotak Neo"}
 class PaymentRecord(Base):
     __tablename__="promo_payment_records"
     id:Mapped[int]=mapped_column(Integer,primary_key=True)

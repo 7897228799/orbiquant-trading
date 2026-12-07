@@ -11,7 +11,7 @@ from .promo_main import normalize_market
 import httpx
 
 router=APIRouter(prefix='/api/local', tags=['local-private-market-data'])
-BROKERS=('Angel One','Zerodha','Dhan','Motilal Oswal')
+BROKERS=('Zerodha','Swastika','Dhan','Kotak Neo','Motilal Oswal')
 KEYS={'NIFTY':('NSE','NIFTY 50'),'BANKNIFTY':('NSE','NIFTY BANK'),'SENSEX':('BSE','SENSEX')}
 
 def only_local(request:Request):
@@ -166,19 +166,12 @@ async def fetch(broker):
         if not (client and token):raise HTTPException(412,'DhanHQ client ID/token not configured in local .env')
         url='https://api.dhan.co/v2/marketfeed/ltp';json={'IDX_I':[13,25,51]}
         headers.update({'access-token':token,'client-id':client,'Content-Type':'application/json'})
-    elif broker=='Angel One':
-        key=env('LOCAL_ANGEL_API_KEY');token=env('LOCAL_ANGEL_ACCESS_TOKEN')
-        if not (key and token):raise HTTPException(412,'Angel One API key/session token not configured in local .env')
-        tokens={name:(KEYS[name][0],env('LOCAL_ANGEL_'+name+'_TOKEN')) for name in KEYS}
-        if not any(val[1] for val in tokens.values()):raise HTTPException(412,'Angel instrument tokens missing; look them up in current instrument master')
-        url='https://apiconnect.angelone.in/rest/secure/angelbroking/market/v1/quote/'
-        exchanges={}
-        for exchange,symbol_token in tokens.values():
-            if symbol_token: exchanges.setdefault(exchange,[]).append(symbol_token)
-        json={'mode':'LTP','exchangeTokens':exchanges}
-        headers.update({'Authorization':'Bearer '+token,'X-PrivateKey':key,'X-UserType':'USER','X-SourceID':'WEB','Content-Type':'application/json'})
-    else:
+    elif broker=='Motilal Oswal':
         return await _motilal_fetch()
+    elif broker=='Swastika':
+        raise HTTPException(412,'Swastika live quote connector is not configured; broker selection is preference-only.')
+    elif broker=='Kotak Neo':
+        raise HTTPException(412,'Kotak Neo live quote connector is not configured; broker selection is preference-only.')
     try:
         async with httpx.AsyncClient(timeout=10.0,follow_redirects=False) as client:
             response=await (client.get(url,params=params,headers=headers) if method=='GET' else client.post(url,json=json,headers=headers))
@@ -202,17 +195,12 @@ async def fetch(broker):
             p=parse_positive(row.get('last_price') if isinstance(row,dict) else None)
             if p:out[name]=p
     else:
-        if payload.get('status') is not True:raise HTTPException(502,'Angel One feed status error')
-        reverse={ (exchange,token):name for name,(exchange,token) in tokens.items() if token }
-        for row in (payload.get('data') or {}).get('fetched') or []:
-            if not isinstance(row,dict):continue
-            name=reverse.get((str(row.get('exchange')),str(row.get('symbolToken',row.get('symboltoken','')))))
-            p=parse_positive(row.get('ltp'))
-            if name and p:out[name]=p
+        if payload.get('status') is not True:raise HTTPException(502,'Broker feed status error')
+        # No additional broker parser is configured.
     if not out:raise HTTPException(424,'No matching index quotes; check broker symbol IDs/data plan')
     return entry(out,broker)
 
 @router.get('/markets')
-async def local_markets(request:Request, broker:str='Angel One'):
+async def local_markets(request:Request, broker:str='Zerodha'):
     only_local(request)
     return await fetch(broker)

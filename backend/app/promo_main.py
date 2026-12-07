@@ -121,8 +121,6 @@ from .performance import router as performance_router
 app.include_router(performance_router)
 from .local_broker_market import router as local_market_router
 app.include_router(local_market_router)
-from .angel_live_ws import router as angel_stream_router
-app.include_router(angel_stream_router)
 from .payments import router as payments_router
 app.include_router(payments_router)
 from .broker_connections import router as broker_connections_router

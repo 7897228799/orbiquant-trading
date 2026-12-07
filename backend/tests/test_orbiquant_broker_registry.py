@@ -4,7 +4,7 @@ from orbiquant_broker_registry import BROKERS, BY_ID, broker_catalog, select_bro
 
 class BrokerCatalogTest(unittest.TestCase):
     def test_exact_four_providers(self):
-        self.assertEqual(set(BY_ID), {'zerodha','angel-one','dhan','kotak-neo'})
+        self.assertEqual(set(BY_ID), {'zerodha','swastika','dhan','kotak-neo'})
     def test_all_start_disconnected(self):
         self.assertTrue(all(x['status']=='NOT_CONNECTED' for x in broker_catalog()))
         self.assertFalse(any(x['data_verified'] or x['order_execution_enabled'] for x in broker_catalog()))
