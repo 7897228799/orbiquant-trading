@@ -1,5 +1,19 @@
-/** Supported broker names, shared by registration, account and marketing pages. */
-export const BROKERS = ['Zerodha', 'Swastika', 'Dhan', 'Kotak Neo'];
+/**
+ * Broker catalog shared by registration, account and marketing pages.
+ * `comingSoon` brokers are shown on the website but cannot be selected yet.
+ */
+export const BROKER_OPTIONS = [
+  { name: 'Zerodha', slug: 'zerodha' },
+  { name: 'Swastika', slug: 'swastika' },
+  { name: 'Dhan', slug: 'dhan' },
+  { name: 'Mandot', slug: 'mandot' },
+  { name: 'Kotak Neo', slug: 'kotak', comingSoon: true },
+];
+
+/** Brokers available for selection today (excludes coming-soon integrations). */
+export const BROKERS = BROKER_OPTIONS.filter((broker) => !broker.comingSoon).map(
+  (broker) => broker.name,
+);
 
 /** Headline indices shown on the public market watch widget. */
 export const MARKET_INDICES = [

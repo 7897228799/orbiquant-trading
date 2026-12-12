@@ -1,6 +1,6 @@
 const FEATURES = [
   ['01', 'Strategy Library', 'ThetaShield, TrendArmor, Decaymax and SleepTight'],
-  ['02', 'Your Broker Connections', 'Zerodha · Swastika · Dhan · Kotak Neo'],
+  ['02', 'Your Broker Connections', 'Zerodha · Swastika · Dhan · Mandot · Kotak Neo (coming soon)'],
   ['03', 'Market Dashboard', 'NIFTY · BANKNIFTY · SENSEX market watch'],
   ['04', 'Orders & Positions', 'Execution tracking inside the approved app'],
   ['05', 'Risk Controls', 'Limits, stop controls and account-specific settings'],
@@ -21,9 +21,9 @@ export default function FeaturesSection({ onOpenApp }) {
             Explore Orbiquant, a platform preview for Indian options traders interested in NIFTY,
             BANKNIFTY and SENSEX market insights. Discover planned strategy tools including
             ThetaShield, TrendArmor, Decaymax and SleepTight, alongside broker integration previews
-            for Zerodha, Swastika, Dhan and Kotak Neo. Account registration is available for
-            preview; live trading, broker connections and paid subscriptions are not available on
-            this website.
+            for Zerodha, Swastika, Dhan and Mandot, with Kotak Neo coming soon. Account
+            registration is available for preview; live trading, broker connections and paid
+            subscriptions are not available on this website.
           </p>
         </div>
       </div>

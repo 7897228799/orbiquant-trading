@@ -16,6 +16,7 @@ class BrokerSpec:
     setup_url: str
     login_method: str
     renewal_note: str
+    coming_soon: bool = False
 
 BROKERS = (
     BrokerSpec('zerodha', 'Zerodha', ('api_key', 'api_secret'),
@@ -30,10 +31,15 @@ BROKERS = (
                'https://dhanhq.co/docs/v2/authentication/',
                'DhanHQ consent flow or user-generated token',
                'Access tokens last up to 24 hours; approved renewal depends on flow.'),
+    BrokerSpec('mandot', 'Mandot', ('api_key', 'client_code'),
+               'https://mandotsecurities.com/',
+               'Mandot API login with client credentials; session tokens',
+               'Sessions expire; re-authentication is required after expiry.'),
     BrokerSpec('kotak-neo', 'Kotak Neo', ('consumer_key',),
                'https://www.kotakneo.com/support/what-are-the-changes-in-the-new-apis-is-there-a-migration-guide/',
                'TOTP login followed by MPIN validation',
-               'Consumer key is separate from short-lived authenticated sessions.'),
+               'Consumer key is separate from short-lived authenticated sessions.',
+               coming_soon=True),
 )
 BY_ID = {x.id:x for x in BROKERS}
 ALLOWED_SYMBOLS = frozenset({'NIFTY','BANKNIFTY','SENSEX'})
@@ -45,6 +51,7 @@ def broker_catalog():
     """Safe metadata for a future authenticated admin UI; no tokens."""
     return [dict(id=x.id, name=x.name, setup_url=x.setup_url,
                  login_method=x.login_method, renewal_note=x.renewal_note,
+                 coming_soon=x.coming_soon,
                  status='NOT_CONNECTED', data_verified=False,
                  order_execution_enabled=False) for x in BROKERS]
 
@@ -55,6 +62,8 @@ def select_broker(broker_id: Optional[str]):
         return None
     if broker_id not in BY_ID:
         raise ValueError('Unsupported broker')
+    if BY_ID[broker_id].coming_soon:
+        raise ValueError('Broker integration is coming soon')
     return broker_id
 
 

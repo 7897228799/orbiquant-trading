@@ -11,7 +11,7 @@ from .leads import Base, engine, get_db, current_user, User
 
 router = APIRouter(prefix="/api/brokers", tags=["broker-connections"])
 
-SUPPORTED_BROKERS = {"Zerodha", "Swastika", "Dhan", "Kotak Neo"}
+SUPPORTED_BROKERS = {"Zerodha", "Swastika", "Dhan", "Mandot"}
 
 def cipher():
     key = os.getenv("BROKER_CREDENTIALS_ENCRYPTION_KEY", "").strip()

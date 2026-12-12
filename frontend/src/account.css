@@ -63,11 +63,14 @@
 .oq-dashboard-cta div{display:grid;gap:7px}.oq-dashboard-cta strong{font-size:16px}.oq-dashboard-cta span{font-size:12px;color:#a0a7af}
 .oq-quiet{background:transparent;border:1px solid #594435;border-radius:9px;padding:13px 19px;color:#ffc092;cursor:pointer}
 .oq-delete{background:none;border:0;color:#b17e7c;text-decoration:underline;margin-top:34px;cursor:pointer;font-size:11px}
-.oq-brokers-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.oq-brokers-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:17px}
 .oq-brokers-list .oq-glass{display:flex;flex-direction:column;gap:10px}
 .oq-broker-number{font-size:11px;color:#ff9b55;font-weight:900}
 .oq-broker-status{color:#dfac82;border:1px solid #5d3b28;padding:10px;border-radius:8px;font-size:10px;line-height:1.5;margin-top:auto}
 .oq-brokers-list a{font-size:12px;color:#ffad6f;text-decoration:none;font-weight:850;margin-top:8px}
+.oq-broker-card--soon{opacity:.7;border-style:dashed}
+.oq-broker-card--soon .oq-broker-status{color:#b9c0c8;border-color:#45464f}
+.oq-broker-soon{display:inline-block;align-self:flex-start;margin-top:8px;padding:5px 10px;border-radius:999px;background:#f59e0b;color:#1a1205;font-size:10px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
 .oq-privacy{max-width:850px;margin:auto;padding:70px 5vw 130px;min-height:75vh}
 .oq-privacy h1{font-size:clamp(33px,4vw,50px)}.oq-privacy p{color:#aab3bd;line-height:1.9;font-size:14px}
 .oq-reg-banner{padding:40px max(4vw,20px);margin:auto;max-width:1450px;display:flex;justify-content:space-between;gap:20px;align-items:center;background:linear-gradient(90deg,rgba(36,25,20,.7),rgba(12,13,20,.7));border-top:1px solid #3e2a22;border-bottom:1px solid #3e2a22}
