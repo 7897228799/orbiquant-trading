@@ -47,7 +47,7 @@ export default function AccountPage() {
     }
   };
 
-  const brokerList = user.broker_interests || [];
+  const brokerList = (user.broker_interests || []).filter((broker) => BROKERS.includes(broker));
 
   return (
     <GuestLayout>
